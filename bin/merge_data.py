@@ -4,6 +4,7 @@
 @author: TRON (PASO)
 @version: 20240129
 """
+
 from argparse import ArgumentParser
 import csv
 import os
@@ -17,6 +18,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from count_input_reads import get_input_read_count
 
+
 class FusionSummary(object):
     """Collect stats of the run and write them to file"""
 
@@ -27,7 +29,8 @@ class FusionSummary(object):
             input_requant_counts,
             input_read_stats,
             output_table,
-            fusion_tools: list
+            fusion_tools: list,
+            protein_sequence_fasta=False,
     ):
 
         # Check if input files exist
@@ -48,6 +51,7 @@ class FusionSummary(object):
         self.input_read_count = get_input_read_count(input_read_stats, "star")
         self.output_table = output_table
         self.fusion_tools = fusion_tools
+        self.protein_sequence_fasta = protein_sequence_fasta
         self.data = {}
 
 
@@ -276,6 +280,17 @@ class FusionSummary(object):
         return (n, len(out_cols))
 
 
+    def write_protein_sequence_fasta(self, output_fasta):
+        """Writes fusion protein sequences to FASTA using FTID as sequence ID"""
+        with open(output_fasta, "w") as outf:
+            for key in self.data:
+                ftid = self.data[key]["FTID"]
+                protein_sequence = self.data[key].get("fusion_protein_sequence", "")
+
+                if protein_sequence and protein_sequence != "NA":
+                    outf.write(">{}\n{}\n".format(ftid, protein_sequence))
+
+
     def run(self):
         """Execute individual methods"""
 
@@ -289,15 +304,12 @@ class FusionSummary(object):
 
         self.add_requant_counts(requant_data)
 
-        num_fusions, num_cols = self.write_fusion_table()
+        self.write_fusion_table()
 
-        # logger.info(
-        #     "Done. Created {} [rows={}, cols={}].".format(
-        #         self.output_table,
-        #         num_fusions,
-        #         num_cols
-        #     )
-        # )
+        if self.protein_sequence_fasta:
+            self.write_protein_sequence_fasta(
+                "fusions.protein_sequences.fasta"
+            )
 
 
 def main():
@@ -338,6 +350,13 @@ def main():
         dest="fusion_tools",
         help="Fusion tools."
     )
+    parser.add_argument(
+        "--protein_sequence_fasta",
+        dest="protein_sequence_fasta",
+        action="store_true",
+        default=False,
+        help="whether to output a protein sequence fasta",
+    )
     args = parser.parse_args()
 
     summary = FusionSummary(
@@ -347,6 +366,7 @@ def main():
         input_read_stats=args.input_read_stats,
         output_table=args.output_table,
         fusion_tools=args.fusion_tools.split(","),
+        protein_sequence_fasta=args.protein_sequence_fasta
     )
     summary.run()
 

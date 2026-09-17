@@ -20,6 +20,7 @@ workflow TRONBIOINFORMATICS_EASYFUSE {
     ch_stararriba_index     // channel: [stararriba index]
     ch_prediction_model     // channel: [prediction model]
     ch_model_threshold      // channel: [val(threshold)]
+    ch_protein_sequence_fasta  // channel: [ val(true/false) ]
 
     main:
     //
@@ -36,7 +37,8 @@ workflow TRONBIOINFORMATICS_EASYFUSE {
         ch_fusioncatcher_index,
         ch_stararriba_index,
         ch_prediction_model,
-        ch_model_threshold
+        ch_model_threshold,
+        ch_protein_sequence_fasta
     )
 
     emit:
@@ -63,6 +65,7 @@ workflow {
         params.model_prefix,
         params.model_threshold,
         params.reference,
+        params.protein_sequence_fasta,
         params.help,
         params.help_full,
         params.show_hidden
@@ -82,7 +85,8 @@ workflow {
         INPUT_VALIDATION.out.fusioncatcher_index,
         INPUT_VALIDATION.out.stararriba_index,
         INPUT_VALIDATION.out.prediction_model,
-        INPUT_VALIDATION.out.model_threshold
+        INPUT_VALIDATION.out.model_threshold,
+        INPUT_VALIDATION.out.protein_sequence_fasta
     )
 }
 

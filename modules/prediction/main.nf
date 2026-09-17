@@ -9,9 +9,11 @@ process PREDICTION {
 
     input:
     tuple val(meta), path(merged_results), path(pred_model), val(model_threshold)
+    val(protein_sequence_fasta)
 
     output:
-    tuple val(meta), path("fusions.pass.csv"), emit: predictions
+    tuple val(meta), path("fusions.pass.csv")              , emit: predictions
+    tuple val(meta), path("fusions.pass.protein_sequence.fasta"), emit: protein_sequences
 
     when:
     task.ext.when == null || task.ext.when
@@ -20,12 +22,15 @@ process PREDICTION {
     def args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}"
 
+    def prot_seq = protein_sequence_fasta ? '--protein_sequence_fasta' : ''
+
     """
     R_model_prediction.R \\
       --fusion_summary ${merged_results} \\
       --model_file ${pred_model} \\
       --prediction_threshold ${model_threshold} \\
       --output fusions.pass.csv \\
+      ${prot_seq} \\
       ${args}
     """
 
@@ -34,5 +39,6 @@ process PREDICTION {
 
     """
     touch fusions.pass.csv
+    touch fusions.pass.protein_sequence.fasta
     """
 }

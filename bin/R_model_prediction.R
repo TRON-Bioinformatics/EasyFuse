@@ -20,7 +20,9 @@ argument_list <- list(
 	            help="Prediction score threshold above which a fusion is called
 	            positive"),
 	make_option(c("-o", "--output"), default="",
-	            help="Final Output file for predicted fusion genes")
+	            help="Final Output file for predicted fusion genes"),
+	make_option(c("--protein_sequence_fasta"), action="store_true", default=FALSE,
+	            help="whether to output a protein sequence fasta")
 )
 opt <- parse_args(OptionParser(option_list=argument_list))
 
@@ -40,6 +42,7 @@ input_file <- opt$fusion_summary
 model_file <- opt$model_file
 prediction_threshold <- opt$prediction_threshold
 output_file <- opt$output
+protein_sequence_fasta <- opt$protein_sequence_fasta
 
 # Read fusion gene data --------------------------------------------------------
 
@@ -112,6 +115,29 @@ readr::write_delim(
   dplyr::filter(fusion_data, prediction_class == "positive"),
   output_file,
   delim = ";")
+
+# write positive predicted fusion protein sequences to FASTA
+if(protein_sequence_fasta) {
+
+  positive_fusions <- fusion_data %>%
+    dplyr::filter(
+      prediction_class == "positive",
+      !is.na(fusion_protein_sequence),
+      fusion_protein_sequence != "NA",
+      fusion_protein_sequence != ""
+    )
+
+  fasta_lines <- c(rbind(
+    paste0(">", positive_fusions$FTID),
+    positive_fusions$fusion_protein_sequence
+  ))
+
+  writeLines(
+    fasta_lines,
+    paste0(stringr::str_replace(output_file, "\\.csv", ""),
+           ".protein_sequence.fasta")
+  )
+}
 
 # write additional output file with all candidate fusion genes
 readr::write_delim(
