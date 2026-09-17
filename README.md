@@ -132,6 +132,23 @@ EasyFuse creates an output folder for each input sample containing the following
 - `fusions.csv`
 - `fusions.pass.csv`
 
+
+To generate a protein sequence fasta add the `--protein_sequence_fasta` option when running the Easyfuse pipeline as follows
+
+```bash
+nextflow run tron-bioinformatics/easyfuse -r x.y.z \
+  -profile singularity \
+  --input_files /path/to/input_table_file \
+  --output /path/to/output_folder \
+  --reference /path/to/reference/folder \
+  --protein_sequence_fasta
+```
+This would generate the following files in the output folder along with detected and passed fusion calls
+
+- `fusion.protein_sequence.fasta`
+- `fusion.pass.protein_sequence.fasta`
+
+
 Within the files, each line describes a candidate fusion transcript. The file `fusions.csv` contains all candidate fusions with annotated features, the prediction probability assigned by the EasyFuse model, and the corresponding prediction class (_positive_ or _negative_). The file `fusions.pass.csv` contains only _positive_ predicted gene fusions.
 
 
