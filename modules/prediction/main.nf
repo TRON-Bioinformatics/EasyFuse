@@ -39,6 +39,6 @@ process PREDICTION {
 
     """
     touch fusions.pass.csv
-    touch fusions.pass.protein_sequence.fasta
+    touch fusions.pass.protein_sequences.fasta
     """
 }
