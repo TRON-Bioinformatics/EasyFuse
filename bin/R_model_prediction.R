@@ -135,7 +135,7 @@ if(protein_sequence_fasta) {
   writeLines(
     fasta_lines,
     paste0(stringr::str_replace(output_file, "\\.csv", ""),
-           ".protein_sequence.fasta")
+           ".protein_sequences.fasta")
   )
 }
 

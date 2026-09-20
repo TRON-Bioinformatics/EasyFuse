@@ -132,23 +132,6 @@ EasyFuse creates an output folder for each input sample containing the following
 - `fusions.csv`
 - `fusions.pass.csv`
 
-
-To generate a protein sequence fasta add the `--protein_sequence_fasta` option when running the Easyfuse pipeline as follows
-
-```bash
-nextflow run tron-bioinformatics/easyfuse -r x.y.z \
-  -profile singularity \
-  --input_files /path/to/input_table_file \
-  --output /path/to/output_folder \
-  --reference /path/to/reference/folder \
-  --protein_sequence_fasta
-```
-This would generate the following files in the output folder along with detected and passed fusion calls
-
-- `fusion.protein_sequence.fasta`
-- `fusion.pass.protein_sequence.fasta`
-
-
 Within the files, each line describes a candidate fusion transcript. The file `fusions.csv` contains all candidate fusions with annotated features, the prediction probability assigned by the EasyFuse model, and the corresponding prediction class (_positive_ or _negative_). The file `fusions.pass.csv` contains only _positive_ predicted gene fusions.
 
 
@@ -177,7 +160,7 @@ Within the files, each line describes a candidate fusion transcript. The file `f
 - **exon_boundary1:** Exon boundary of the breakpoint in Gene1
   - `left_boundary` is 5' in strand orientation
   - `right_boundary` is 3' in strand orientation
-  - `within` means breakpoint is inside exon)
+  - `within` means breakpoint is inside exon
 - **exon_boundary2:** Exon boundary of the breakpoint in Gene2 (`left_boundary` is 5' in strand orientation, `right_boundary` is 3' in strand orientation, `within` means breakpoint is inside exon)
 - **exon_boundary:** describes which of the partner genes (gene 1 + gene 2) has their breakpoint on an exon boundary:
   - `both`: `left_boundary` + `right_boundary`
@@ -215,6 +198,15 @@ Within the files, each line describes a candidate fusion transcript. The file `f
 
 - **prediction_prob:** The predicted probability according to the machine learning model that the fusion candidate is a true positive.
 - **prediction_class:** The predicted class (`negative` or `positive`) according to the machine learning model. This classification relies on a user-defined threshold (default 0.5) applied to the `precition_prob` column.
+
+### Protein sequence fasta output
+To generate a protein sequence fasta add the `--protein_sequence_fasta` option when running the Easyfuse pipeline.
+This would generate the following files in the output folder along with detected and passed fusion calls
+
+- `fusion.protein_sequences.fasta`
+- `fusion.pass.protein_sequences.fasta`
+
+Within the files, each fasta sequence has a `FTID` as the sequence header.
 
 ## Citations
 

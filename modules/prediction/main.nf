@@ -12,8 +12,8 @@ process PREDICTION {
     val(protein_sequence_fasta)
 
     output:
-    tuple val(meta), path("fusions.pass.csv")              , emit: predictions
-    tuple val(meta), path("fusions.pass.protein_sequence.fasta"), emit: protein_sequences
+    tuple val(meta), path("fusions.pass.csv")                    , emit: predictions
+    tuple val(meta), path("fusions.pass.protein_sequences.fasta"), emit: protein_sequences
 
     when:
     task.ext.when == null || task.ext.when
