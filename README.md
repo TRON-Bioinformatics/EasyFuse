@@ -75,8 +75,8 @@ Start the pipeline
 ```bash
 nextflow run tron-bioinformatics/easyfuse -r x.y.z \
   -profile singularity \
-  --input_files /path/to/input_table_file \
-  --output /path/to/output_folder \
+  --input /path/to/input_table_file \
+  --outdir /path/to/output_directory \
   --reference /path/to/reference/folder
 ```
 
@@ -114,11 +114,11 @@ The samplesheet specification for running Easyfuse in this case remains the same
 ```bash
 nextflow run tron-bioinformatics/easyfuse -r x.y.z \
   -profile singularity,slurm \
-  --input_files /path/to/input_table_file \
-  --output /path/to/output_folder \
+  --input /path/to/input_table_file \
+  --outdir /path/to/output_directory \
   --reference /path/to/reference/folder \
   --fusion_tools arriba,starfusion \
-   --model_pred EF_requant_type
+  --model_pred EF_requant_type
 ```
 > [!NOTE]<br>
 > For Mouse (Mus Musculus) data, only `arriba` and `starfusion` are supported but not `fusioncatcher`. This restricts also the use of available models.
