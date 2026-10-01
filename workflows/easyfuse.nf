@@ -42,7 +42,6 @@ workflow EASYFUSE {
 
     ch_versions             = channel.empty()
     ch_pass_fusions         = channel.empty()
-    ch_detected_fusions     = channel.empty()
     ch_fusion_protein_fasta = channel.empty()
 
     /*
@@ -158,7 +157,7 @@ workflow EASYFUSE {
     fusions_pass      = ch_pass_fusions          // channel: [path(fusions.pass.csv)]
     protein_sequences = ch_fusion_protein_fasta  // channel: [path(fusions.pass.protein_seq.fasta)]
 
-    versions       = ch_versions                 // channel: [ path(versions.yml) ]
+    versions          = ch_versions                 // channel: [ path(versions.yml) ]
 }
 
 /*
