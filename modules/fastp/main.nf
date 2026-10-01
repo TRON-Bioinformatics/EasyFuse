@@ -4,8 +4,8 @@ process FASTP {
 
     conda ("${moduleDir}/environment.yml")
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'community.wave.seqera.io/library/fastp:0.23.4--f8cefc1e5f7a782e' :
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3f/3fcff4f02e7e012e4bab124d64a2a50817dd64303998170127c8cf9c1968e10a/data' }"
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3f/3fcff4f02e7e012e4bab124d64a2a50817dd64303998170127c8cf9c1968e10a/data' :
+        'community.wave.seqera.io/library/fastp:0.23.4--f8cefc1e5f7a782e' }"
 
     input:
     tuple val(meta), path(fastq_1), path(fastq_2)

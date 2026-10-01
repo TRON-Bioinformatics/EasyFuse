@@ -13,13 +13,13 @@
             [
                 "fusions.pass.csv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "fusions.pass.protein_sequences.fasta:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "easyfuse_software_versions.yml:md5,b68ab937c4afed8a34aa9741a0582802"
+                "easyfuse_software_versions.yml:md5,e2e8c45a9d03af102a086e412c01552f"
             ]
         ],
         "meta": {
             "nf-test": "0.9.3",
             "nextflow": "25.10.0"
         },
-        "timestamp": "2026-09-20T22:10:15.266128149"
+        "timestamp": "2026-10-01T16:47:33.513533992"
     }
 }

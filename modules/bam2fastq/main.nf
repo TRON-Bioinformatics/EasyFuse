@@ -4,8 +4,8 @@ process BAM2FASTQ {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'community.wave.seqera.io/library/samtools:1.9--ff876e25d460de68' :
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/59/597f0179350adad0f4fa6b045f64f469fc04bf6c1a26c870bf900f2832bf260f/data' }"
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/59/597f0179350adad0f4fa6b045f64f469fc04bf6c1a26c870bf900f2832bf260f/data' :
+        'community.wave.seqera.io/library/samtools:1.9--ff876e25d460de68' }"
 
     input:
     tuple val(meta), path(bam)

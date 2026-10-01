@@ -42,7 +42,7 @@
                         "id": "test_starfusion",
                         "single_end": false
                     },
-                    "star-fusion.fusion_predictions.tsv:md5,09478e1d395bfebd0f62958b15842bb3"
+                    "star-fusion.fusion_predictions.tsv:md5,86a6e898e6a10c6689bad27984324e4a"
                 ]
             ],
             null,
@@ -57,7 +57,7 @@
             "nf-test": "0.9.3",
             "nextflow": "25.10.0"
         },
-        "timestamp": "2026-06-16T14:04:33.552590014"
+        "timestamp": "2026-10-01T17:46:15.010902437"
     },
     "starfusion - homo sapiens - single end fastqs - stub": {
         "content": [
@@ -102,7 +102,7 @@
                         "id": "test_starfusion",
                         "single_end": false
                     },
-                    "star-fusion.fusion_predictions.tsv:md5,1c817f93e4aa9a9c78d3ce3d08e63068"
+                    "star-fusion.fusion_predictions.tsv:md5,86a6e898e6a10c6689bad27984324e4a"
                 ]
             ],
             null,
@@ -117,6 +117,6 @@
             "nf-test": "0.9.3",
             "nextflow": "25.10.0"
         },
-        "timestamp": "2026-06-16T14:08:22.162385531"
+        "timestamp": "2026-10-01T17:49:27.254809844"
     }
 }

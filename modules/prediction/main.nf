@@ -4,8 +4,8 @@ process PREDICTION {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'community.wave.seqera.io/library/r-base_r-optparse_r-randomforest_r-tidyverse:b6c2859feb55cb13' :
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fd/fde5e222dd64b9eadebe8ceb397a8b2f3ed92afc55d7f5ff85824eceece7b7e9/data' }"
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fd/fde5e222dd64b9eadebe8ceb397a8b2f3ed92afc55d7f5ff85824eceece7b7e9/data' :
+        'community.wave.seqera.io/library/r-base_r-optparse_r-randomforest_r-tidyverse:b6c2859feb55cb13' }"
 
     input:
     tuple val(meta), path(merged_results), path(pred_model), val(model_threshold)
