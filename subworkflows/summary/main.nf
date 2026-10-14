@@ -9,11 +9,12 @@ workflow SUMMARY {
 
     take:
 
-    ch_detected_fusions    // channel: [ val(meta), [ Detected_fusions.csv ] ]
-    ch_annotated_fusions   // channel: [ val(meta), annot_fusion.csv, *.debug, *.fasta ]
-    ch_counts              // channel: [ val(meta), quantification.tsv ]
-    ch_read_stats          // channel: [ val(meta), read_stats.tsv ]
-    ch_fusiontools         // channel: [ [arriba: true, fusioncatcher: true, starfusion: true] ] 
+    ch_detected_fusions        // channel: [ val(meta), [ Detected_fusions.csv ] ]
+    ch_annotated_fusions       // channel: [ val(meta), annot_fusion.csv, *.debug, *.fasta ]
+    ch_counts                  // channel: [ val(meta), quantification.tsv ]
+    ch_read_stats              // channel: [ val(meta), read_stats.tsv ]
+    ch_fusiontools             // channel: [ [arriba: true, fusioncatcher: true, starfusion: true] ]
+    ch_protein_sequence_fasta  // channel: [ val(true/false) ]
 
     main:
 
@@ -23,7 +24,7 @@ workflow SUMMARY {
                             .join(ch_annotated_fusions)
                             .join(ch_counts)
                             .join(ch_read_stats)
-    MERGE_DATA( ch_mergedata_input, ch_fusiontools )
+    MERGE_DATA( ch_mergedata_input, ch_fusiontools, ch_protein_sequence_fasta )
 
     emit:
 

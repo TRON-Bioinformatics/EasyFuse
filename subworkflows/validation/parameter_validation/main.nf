@@ -40,6 +40,7 @@ workflow INPUT_VALIDATION {
     model_prefix            // string: prefix for the random forest classifier model
     model_threshold         // number: model threshold for the random forest classifier
     reference               // string: Path to reference directory containing genome files (fasta, gtf, star indices etc.)
+    protein_sequence_fasta  // boolean: Whether to include protein sequence fasta
     help                    // boolean: Display help message and exit
     help_full               // boolean: Show the full help message
     show_hidden             // boolean: Show hidden parameters in the help message
@@ -120,6 +121,10 @@ workflow INPUT_VALIDATION {
     //
     def reference_dir = reference.toString().replaceFirst(/\/$/, '')
 
+    ch_starfusion_index = channel.empty()
+    ch_stararriba_index = channel.empty()
+    ch_fusioncatcher_index = channel.empty()
+
     // configure test profile
     if (workflow.profile.contains('test')) {
 
@@ -173,9 +178,15 @@ workflow INPUT_VALIDATION {
         ch_ref_tsl   = channel.fromPath("${reference_dir}/*.gtf.tsl", checkIfExists: true)
         ch_annot_db  = channel.fromPath("${reference_dir}/*.gff3.db", checkIfExists: true)
 
-        ch_stararriba_index    = channel.value(file("${reference_dir}/star_index", checkIfExists: true))
-        ch_starfusion_index    = channel.value(file("${reference_dir}/starfusion_index", checkIfExists: true))
-        ch_fusioncatcher_index = channel.value(file("${reference_dir}/fusioncatcher_index", checkIfExists: true))
+        if (fusiontools.run_arriba) {
+            ch_stararriba_index    = channel.value(file("${reference_dir}/star_index", checkIfExists: true))
+        }
+        if (fusiontools.run_starfusion) {
+            ch_starfusion_index    = channel.value(file("${reference_dir}/starfusion_index", checkIfExists: true))
+        }
+        if (fusiontools.run_fusioncatcher) {
+            ch_fusioncatcher_index = channel.value(file("${reference_dir}/fusioncatcher_index", checkIfExists: true))
+        }
     }
 
     ch_model_threshold  = channel.value(model_threshold)
@@ -185,6 +196,7 @@ workflow INPUT_VALIDATION {
             checkIfExists: true
         )
     )
+    ch_protein_sequence_fasta = channel.value(protein_sequence_fasta)
 
     emit:
 
@@ -199,6 +211,7 @@ workflow INPUT_VALIDATION {
     stararriba_index        = ch_stararriba_index
     prediction_model        = ch_prediction_model
     model_threshold         = ch_model_threshold
+    protein_sequence_fasta  = ch_protein_sequence_fasta
 
     versions                = ch_versions
 }

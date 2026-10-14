@@ -1,3 +1,6 @@
 .DS_Store
 pipeline_info/*.{html,json,txt,yml}
-**/fusions.**
+**/fusions.csv
+**/fusion.pass.csv
+**/fusions.protein_sequences.fasta
+**/fusion.pass.protein_sequences.fasta

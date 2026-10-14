@@ -59,6 +59,11 @@
                     "default": 0.5,
                     "description": "Threshold to use for the random forest classifier."
                 },
+                "protein_sequence_fasta": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "whether to generate protein sequence fasta."
+                },
                 "debug_mode": {
                     "type": "boolean",
                     "default": false,

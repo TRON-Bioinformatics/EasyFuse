@@ -77,6 +77,5 @@ workflow FUSION_PREDICTION {
     starfusion_results    = ch_starfusion_fusions    // channel: [ tuple(val(meta), path(starfusion_fusions)) ]
     fusioncatcher_results = ch_fusioncatcher_fusions // channel: [ tuple(val(meta), path(fusioncatcher_fusions)) ]
 
-
-    versions = ch_versions                           // channel: [ versions.yml ]
+    versions              = ch_versions              // channel: [ versions.yml ]
 }
