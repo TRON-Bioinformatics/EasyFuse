@@ -32,3 +32,4 @@ results/
 .nf-test-*
 data/
 .posit/assistant/settings.json
+ftpdemo_runs/
