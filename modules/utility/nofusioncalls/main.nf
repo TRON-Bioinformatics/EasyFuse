@@ -5,10 +5,10 @@ process NO_FUSION_CALLS {
     tuple val(meta), path(fasta)
 
     output:
-    tuple val(meta), path("fusions.csv"), emit: no_fusions
+    tuple val(meta), path("nofusions.csv"), emit: no_fusions
 
     script:
     """
-    echo "No fusion calls were detected for sample ${meta.id}" > fusions.csv
+    echo "No fusion calls were detected for sample ${meta.id}" > nofusions.csv
     """
 }
