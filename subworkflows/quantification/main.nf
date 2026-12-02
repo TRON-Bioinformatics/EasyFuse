@@ -10,7 +10,7 @@ include { BPQUANT_CSV2FASTA } from '../../modules/bpquant/csv2fasta/main'
 include { BPQUANT_INDEX     } from '../../modules/bpquant/index/main'
 include { BPQUANT_ALIGN     } from '../../modules/bpquant/align/main'
 include { BPQUANT_COUNT     } from '../../modules/bpquant/count/main'
-
+include { NO_FUSION_CALLS   } from '../../modules/utility/nofusioncalls/main'
 
 workflow QUANTIFICATION {
 
@@ -40,7 +40,13 @@ workflow QUANTIFICATION {
     BPQUANT_CSV2FASTA (FUSION2CSV.out.formatted_csv)
     ch_versions = ch_versions.mix(BPQUANT_CSV2FASTA.out.versions)
 
-    BPQUANT_INDEX (BPQUANT_CSV2FASTA.out.formatted_fasta)
+    ch_fasta_split = BPQUANT_CSV2FASTA.out.formatted_fasta
+                                    .branch { _meta, fasta ->
+                                        nonempty: fasta.size() > 0
+                                        empty: true
+                                    }
+
+    BPQUANT_INDEX (ch_fasta_split.nonempty)
     ch_versions = ch_versions.mix(BPQUANT_INDEX.out.versions)
 
     BPQUANT_ALIGN (BAM2FASTQ.out.fastqs.combine(BPQUANT_INDEX.out.star_index, by: 0))
@@ -48,6 +54,8 @@ workflow QUANTIFICATION {
 
     BPQUANT_COUNT (BPQUANT_ALIGN.out.bam.join(FUSION2CSV.out.formatted_csv))
     ch_versions = ch_versions.mix(BPQUANT_COUNT.out.versions)
+
+    NO_FUSION_CALLS (ch_fasta_split.empty)
 
     emit:
 
