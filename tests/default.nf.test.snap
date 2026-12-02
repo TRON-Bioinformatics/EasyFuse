@@ -3,23 +3,19 @@
         "content": [
             [
                 "test_sample",
-                "test_sample/fusions.csv",
-                "test_sample/fusions.pass.csv",
-                "test_sample/fusions.pass.protein_sequences.fasta",
-                "test_sample/fusions.protein_sequences.fasta",
+                "test_sample/nofusions.csv",
                 "version_info",
                 "version_info/easyfuse_software_versions.yml"
             ],
             [
-                "fusions.pass.csv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "fusions.pass.protein_sequences.fasta:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "easyfuse_software_versions.yml:md5,e2e8c45a9d03af102a086e412c01552f"
+                "nofusions.csv:md5,3178ceafaa6917c9637378d754eb5d9c",
+                "easyfuse_software_versions.yml:md5,f930554f77bbb681b3515f20f2c66dfe"
             ]
         ],
         "meta": {
             "nf-test": "0.9.3",
             "nextflow": "25.10.0"
         },
-        "timestamp": "2026-10-01T16:47:33.513533992"
+        "timestamp": "2026-12-02T14:51:02.786794274"
     }
 }
