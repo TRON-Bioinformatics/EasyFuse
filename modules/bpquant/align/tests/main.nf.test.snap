@@ -23,7 +23,7 @@
                     {
                         "id": "test_bpquant_align"
                     },
-                    "test_bpquant_align.sam:md5,38cd99eaff816aecd1c2fe55f312babb"
+                    "test_bpquant_align.sam:md5,541fb476b5080669132ba6e8e81618c7"
                 ]
             ]
         ],
@@ -31,6 +31,6 @@
             "nf-test": "0.9.3",
             "nextflow": "25.10.0"
         },
-        "timestamp": "2026-10-01T16:39:46.33181226"
+        "timestamp": "2026-12-16T17:15:42.408228188"
     }
 }
