@@ -4,8 +4,8 @@ process BPQUANT_ALIGN {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a9/a9f0dd359c732bfbfcf7761d10646788752ea22091a1919b81c98734c15e4283/data' :
-        'community.wave.seqera.io/library/bowtie2_bwa_samtools_pysam_pruned:2eef00c2c3fa13a8' }"
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f6/f6cff3f1cbfc4d55dcafb0096f37bd334a48d175064b94e5d3d75245b29db43b/data' :
+        'community.wave.seqera.io/library/bowtie2_bwa_pysam_samtools_pruned:dbf6a7df7fd19e94' }"
 
     input:
     tuple val(meta), path(fastq1), path(fastq2), path(star_index, stageAs: "star_index/")

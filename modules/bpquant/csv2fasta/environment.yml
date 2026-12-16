@@ -8,4 +8,4 @@ dependencies:
   - pysam=0.21.0
   - star=2.7.8a
   - pip:
-    - bp-quant==0.6.1
+    - bp-quant==0.5.2
