@@ -4,9 +4,8 @@ process FUSIONANNOTATER {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'community.wave.seqera.io/library/gffutils_biopython_python-xxhash_python:458dcfe93321068c' :
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/30/30840bab8184dfe45a8e2d0f41c869e5fcc447c4e83f0c9db5e74e9e3c07fa87/data' }"
-
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/30/30840bab8184dfe45a8e2d0f41c869e5fcc447c4e83f0c9db5e74e9e3c07fa87/data' :
+        'community.wave.seqera.io/library/gffutils_biopython_python-xxhash_python:458dcfe93321068c' }"
     input:
     tuple val(meta), path(fusions), path(annotation_db), path(ref_fasta), path(ref_tsl)
 

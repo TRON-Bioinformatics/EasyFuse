@@ -36,10 +36,13 @@ workflow EASYFUSE {
     ch_stararriba_index        // channel: stararriba index
     ch_prediction_model        // channel: [prediction model]
     ch_model_threshold         // channel: [val(threshold)]
+    ch_protein_sequence_fasta  // channel: [ val(true/false) ]
 
     main:
 
-    ch_versions = channel.empty()
+    ch_versions             = channel.empty()
+    ch_pass_fusions         = channel.empty()
+    ch_fusion_protein_fasta = channel.empty()
 
     /*
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -114,8 +117,10 @@ workflow EASYFUSE {
         FUSION_ANNOTATION.out.annot_fusions,
         QUANTIFICATION.out.counts,
         QUANTIFICATION.out.read_stats,
-        ch_fusiontools
+        ch_fusiontools,
+        ch_protein_sequence_fasta
     )
+    ch_fusions  = SUMMARY.out.merged_results
     ch_versions = ch_versions.mix(SUMMARY.out.versions)
 
     /*
@@ -126,9 +131,12 @@ workflow EASYFUSE {
     RANDOM_FOREST_CLASSIFIER (
         SUMMARY.out.merged_results,
         ch_prediction_model,
-        ch_model_threshold
+        ch_model_threshold,
+        ch_protein_sequence_fasta
     )
-    ch_versions = ch_versions.mix(RANDOM_FOREST_CLASSIFIER.out.versions)
+    ch_pass_fusions         = RANDOM_FOREST_CLASSIFIER.out.predictions
+    ch_fusion_protein_fasta = RANDOM_FOREST_CLASSIFIER.out.protein_sequences
+    ch_versions             = ch_versions.mix(RANDOM_FOREST_CLASSIFIER.out.versions)
 
     /*
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -145,10 +153,11 @@ workflow EASYFUSE {
 
     emit:
 
-    fusions        = SUMMARY.out.merged_results                // channel: [path(fusions.csv)]
-    fusions_pass   = RANDOM_FOREST_CLASSIFIER.out.predictions  // channel: [path(fusions.pass.csv)]
+    fusions           = ch_fusions               // channel: [path(fusions.csv)]
+    fusions_pass      = ch_pass_fusions          // channel: [path(fusions.pass.csv)]
+    protein_sequences = ch_fusion_protein_fasta  // channel: [path(fusions.pass.protein_seq.fasta)]
 
-    versions       = ch_versions                               // channel: [ path(versions.yml) ]
+    versions          = ch_versions                 // channel: [ path(versions.yml) ]
 }
 
 /*

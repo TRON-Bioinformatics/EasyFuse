@@ -75,8 +75,8 @@ Start the pipeline
 ```bash
 nextflow run tron-bioinformatics/easyfuse -r x.y.z \
   -profile singularity \
-  --input_files /path/to/input_table_file \
-  --output /path/to/output_folder \
+  --input /path/to/input_table_file \
+  --outdir /path/to/output_directory \
   --reference /path/to/reference/folder
 ```
 
@@ -114,11 +114,11 @@ The samplesheet specification for running Easyfuse in this case remains the same
 ```bash
 nextflow run tron-bioinformatics/easyfuse -r x.y.z \
   -profile singularity,slurm \
-  --input_files /path/to/input_table_file \
-  --output /path/to/output_folder \
+  --input /path/to/input_table_file \
+  --outdir /path/to/output_directory \
   --reference /path/to/reference/folder \
   --fusion_tools arriba,starfusion \
-   --model_pred EF_requant_type
+  --model_pred EF_requant_type
 ```
 > [!NOTE]<br>
 > For Mouse (Mus Musculus) data, only `arriba` and `starfusion` are supported but not `fusioncatcher`. This restricts also the use of available models.
@@ -160,7 +160,7 @@ Within the files, each line describes a candidate fusion transcript. The file `f
 - **exon_boundary1:** Exon boundary of the breakpoint in Gene1
   - `left_boundary` is 5' in strand orientation
   - `right_boundary` is 3' in strand orientation
-  - `within` means breakpoint is inside exon)
+  - `within` means breakpoint is inside exon
 - **exon_boundary2:** Exon boundary of the breakpoint in Gene2 (`left_boundary` is 5' in strand orientation, `right_boundary` is 3' in strand orientation, `within` means breakpoint is inside exon)
 - **exon_boundary:** describes which of the partner genes (gene 1 + gene 2) has their breakpoint on an exon boundary:
   - `both`: `left_boundary` + `right_boundary`
@@ -198,6 +198,15 @@ Within the files, each line describes a candidate fusion transcript. The file `f
 
 - **prediction_prob:** The predicted probability according to the machine learning model that the fusion candidate is a true positive.
 - **prediction_class:** The predicted class (`negative` or `positive`) according to the machine learning model. This classification relies on a user-defined threshold (default 0.5) applied to the `precition_prob` column.
+
+### Protein sequence fasta output
+To generate a protein sequence fasta add the `--protein_sequence_fasta` option when running the Easyfuse pipeline.
+This would generate the following files in the output folder along with detected and passed fusion calls
+
+- `fusion.protein_sequences.fasta`
+- `fusion.pass.protein_sequences.fasta`
+
+Within the files, each fasta sequence has a `FTID` as the sequence header.
 
 ## Citations
 

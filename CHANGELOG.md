@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 16/12/2026
+
+### Feature Additions
+    - Easyfuse can now output a protein sequence fasta with the `--protein_sequence_fasta` option with the `ftid` as the fasta sequence description
+    - Added support for no fusion call detected for a sample - generates a file called `nofusions.csv` in the sample directory on the output path
+    - Docker / Singularity images run faster as the convertion is not required anymore
+
+### Code Refactoring
+    - Added support for no fusion call detected for a sample - generates a file called `nofusions.csv` in the sample directory on the output path
+    - updated subworkflow for empty fasta csv (no fusion calls detection scenario)
+
+#### Fixed
+    - Input index paths are now only checked for the fusion tools being run
+    - Added LICENSE back into EasyFuse repo
+
+
 ## [2.2.1] - 2026-08-19
 
 ### Feature Additions

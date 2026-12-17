@@ -5,8 +5,8 @@ process STARFUSION_BUILD {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'community.wave.seqera.io/library/star-fusion_dfam_hmmer_minimap2:45614ef783d3f553' :
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ee/ee1a3578042f5cf8d825af0126e83bce5c11441cda1a9f40e793171e28c0d68a/data' }"
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/1a/1afd46e61c9a2be0fb34c661c73a52a7402ec820bb0ac58fc21f4e038ab7b888/data' :
+        'community.wave.seqera.io/library/gzip_star-fusion_dfam_hmmer_minimap2:10f5111218e830e2' }"
 
     input:
     tuple val(meta), path(fasta)

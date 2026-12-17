@@ -88,7 +88,7 @@
                     ]
                 ],
                 "1": [
-                    "versions.yml:md5,de588617337e62734d7159f334a4a05a"
+                    "versions.yml:md5,5a43afef18d2bd396249776deaef213a"
                 ],
                 "reference": [
                     [
@@ -176,7 +176,7 @@
                     ]
                 ],
                 "versions": [
-                    "versions.yml:md5,de588617337e62734d7159f334a4a05a"
+                    "versions.yml:md5,5a43afef18d2bd396249776deaef213a"
                 ]
             }
         ],
@@ -184,7 +184,7 @@
             "nf-test": "0.9.3",
             "nextflow": "25.10.0"
         },
-        "timestamp": "2026-06-16T18:32:16.913215319"
+        "timestamp": "2026-10-01T17:43:01.175747618"
     },
     "starfusion build - homo sapiens - minigenome": {
         "content": null,
